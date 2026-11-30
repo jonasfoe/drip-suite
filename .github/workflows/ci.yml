@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Validate package.json
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+
+          with open("package.json", encoding="utf-8") as f:
+              pkg = json.load(f)
+
+          assert pkg["publisher"] == "dripgrep", f"Unexpected publisher: {pkg['publisher']}"
+          assert pkg["name"] == "drip-suite", f"Unexpected name: {pkg['name']}"
+          assert re.fullmatch(r"\d+\.\d+\.\d+", pkg["version"]), f"Non-3-part SemVer: {pkg['version']}"
+          expected = ["dripgrep.dripgrep", "dripgrep.dripview", "dripgrep.dripdb"]
+          assert pkg.get("extensionPack") == expected, f"Unexpected extensionPack: {pkg.get('extensionPack')}"
+          assert os.path.isfile(pkg["icon"]), f"Missing icon file: {pkg['icon']}"
+          print("package.json OK:", pkg["publisher"] + "." + pkg["name"], pkg["version"])
+          PY
+
+      - name: Package VSIX (dry run)
+        run: npx --yes @vscode/vsce@latest package

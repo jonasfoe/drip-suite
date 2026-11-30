@@ -1,0 +1,48 @@
+{
+  "name": "drip-suite",
+  "displayName": "Drip Suite — Data Search, Viewer & Live DBs",
+  "description": "All-in-one extension pack installing DripGrep (Data Search), DripView (DuckDB/Parquet/Arrow/SQLite/Excel viewer + @dripview AI), and DripDB (MySQL & PostgreSQL)",
+  "version": "0.1.0",
+  "publisher": "dripgrep",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jonasfoe/drip-suite"
+  },
+  "homepage": "https://github.com/jonasfoe/drip-suite#readme",
+  "bugs": {
+    "url": "https://github.com/jonasfoe/drip-suite/issues"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Extension Packs",
+    "Data Science"
+  ],
+  "keywords": [
+    "dripgrep",
+    "dripview",
+    "dripdb",
+    "extension pack",
+    "parquet",
+    "arrow",
+    "duckdb",
+    "sqlite",
+    "excel",
+    "mysql",
+    "postgresql",
+    "data search",
+    "data viewer"
+  ],
+  "extensionPack": [
+    "dripgrep.dripgrep",
+    "dripgrep.dripview",
+    "dripgrep.dripdb"
+  ]
+}

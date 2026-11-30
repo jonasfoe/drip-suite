@@ -1,0 +1,134 @@
+name: Release VSIX
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Validate package.json
+        run: |
+          python3 - <<'PY'
+          import json, os, re
+
+          with open("package.json", encoding="utf-8") as f:
+              pkg = json.load(f)
+
+          assert pkg["publisher"] == "dripgrep"
+          assert pkg["name"] == "drip-suite"
+          assert re.fullmatch(r"\d+\.\d+\.\d+", pkg["version"])
+          assert pkg.get("extensionPack") == [
+              "dripgrep.dripgrep",
+              "dripgrep.dripview",
+              "dripgrep.dripdb",
+          ]
+          assert os.path.isfile(pkg["icon"])
+          PY
+
+      - run: npx --yes @vscode/vsce@latest package
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: drip-suite-universal
+          path: "*.vsix"
+
+  publish-marketplace:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [package]
+    runs-on: ubuntu-latest
+    environment: marketplace
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v6
+        with:
+          name: drip-suite-universal
+          path: release-assets
+
+      - name: Publish to VS Code Marketplace (OIDC)
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          vsixs=(release-assets/*.vsix)
+          if [ ${#vsixs[@]} -eq 0 ]; then
+            echo "No .vsix files found in release-assets/"
+            exit 1
+          fi
+          npm install -g @vscode/vsce@latest
+          for vsix in "${vsixs[@]}"; do
+            echo "Publishing $vsix to VS Code Marketplace..."
+            vsce publish --oidc --packagePath "$vsix"
+          done
+
+  publish-openvsx:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [package]
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v6
+        with:
+          name: drip-suite-universal
+          path: release-assets
+
+      - name: Publish to Open VSX
+        shell: bash
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          set -euo pipefail
+          if [ -z "$OVSX_PAT" ]; then
+            echo "OVSX_PAT is not set; skipping Open VSX publish."
+            exit 0
+          fi
+          shopt -s nullglob
+          vsixs=(release-assets/*.vsix)
+          if [ ${#vsixs[@]} -eq 0 ]; then
+            echo "No .vsix files found in release-assets/"
+            exit 1
+          fi
+          npm install -g ovsx
+          for vsix in "${vsixs[@]}"; do
+            echo "Publishing $vsix to Open VSX..."
+            ovsx publish "$vsix" -p "$OVSX_PAT"
+          done
+
+  github-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: drip-suite-universal
+          path: release-assets
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*.vsix
