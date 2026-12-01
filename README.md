@@ -5,6 +5,9 @@
     All-in-one extension pack for exploring Parquet, Arrow/Feather, DuckDB, SQLite, Excel, CSV/TSV, JSONL/JSON, <code>.gz</code> streams, and live MySQL/PostgreSQL databases in VS Code.
   </p>
   <p>
+    <strong>Lightweight by design:</strong> every extension is lazy-activated, needs no Python or external runtimes, sends no telemetry, and leaves your built-in search and text editors untouched.
+  </p>
+  <p>
     <a href="#whats-included"><img src="https://img.shields.io/badge/Parquet-50ABF1?style=flat-square" alt="Apache Parquet" /></a>
     <a href="#whats-included"><img src="https://img.shields.io/badge/Arrow_%2F_Feather-1E293B?style=flat-square" alt="Apache Arrow / Feather" /></a>
     <a href="#whats-included"><img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square" alt="DuckDB" /></a>
@@ -25,7 +28,7 @@
 <p align="center">
   <img src="images/screenshot-suite.png" alt="Drip Suite — DripGrep, DripView + @dripview AI, and DripDB working together in VS Code" width="860" />
   <br />
-  <sub><em>The full Drip ecosystem in VS Code: <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep">DripGrep</a> (cyan) searching formats and databases, <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview">DripView</a> + <code>@dripview</code> AI (violet) inspecting tables and SQL, and <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb">DripDB</a> (amber) connecting live MySQL &amp; PostgreSQL.</em></sub>
+  <sub><em>The full Drip ecosystem in VS Code: <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep">DripGrep</a> searching formats and databases (left), <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview">DripView</a> + <code>@dripview</code> AI inspecting tables and SQL (center/right), and <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb">DripDB</a> connecting live MySQL &amp; PostgreSQL.</em></sub>
 </p>
 
 <details>
