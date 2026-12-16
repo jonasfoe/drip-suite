@@ -26,9 +26,9 @@
 </div>
 
 <p align="center">
-  <img src="images/screenshot-suite.png" alt="Drip Suite — DripGrep, DripView + @dripview AI, and DripDB working together in VS Code" width="860" />
+  <img src="images/screenshot-suite.png" alt="Drip Suite — DripGrep, DripView + /dripview AI, and DripDB working together in VS Code" width="860" />
   <br />
-  <sub><em>The full Drip ecosystem in VS Code: <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep">DripGrep</a> searching formats and databases (left), <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview">DripView</a> + <code>@dripview</code> AI inspecting tables and SQL (center/right), and <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb">DripDB</a> connecting live MySQL &amp; PostgreSQL.</em></sub>
+  <sub><em>The full Drip ecosystem in VS Code: <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep">DripGrep</a> searching formats and databases (left), <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview">DripView</a> + <code>/dripview</code> AI inspecting tables and SQL (center/right), and <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb">DripDB</a> connecting live MySQL &amp; PostgreSQL.</em></sub>
 </p>
 
 <details>
@@ -39,7 +39,7 @@
     <img src="images/walkthrough-poster.png" alt="2-minute ecosystem walkthrough video (DripGrep + DripView + DripDB)" width="780" />
   </a>
   <br />
-  <sub><em>2-minute walkthrough (1080p MP4) — Cross-format search in DripGrep, relational trace into DripView, <code>@dripview</code> AI Postgres join &amp; chart, and live DripDB browsing. Click the preview to watch.</em></sub>
+  <sub><em>2-minute walkthrough (1080p MP4) — Cross-format search in DripGrep, relational trace into DripView, <code>/dripview</code> AI Postgres join &amp; chart, and live DripDB browsing. Click the preview to watch.</em></sub>
 </p>
 
 </details>
@@ -51,7 +51,7 @@ Installing **Drip Suite** installs all three extensions together in one click:
 | Extension | Role | Links |
 | --- | --- | --- |
 | **DripGrep** (`dripgrep.dripgrep`) | `Ctrl+Shift+F`-style Data Search sidebar (`Ctrl+Shift+Alt+F`) for schemas, regex, and typed `Col : Value` lookups, powered by the bundled native `dripgrep` binary | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripgrep) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode) |
-| **DripView** (`dripgrep.dripview`) | DuckDB, Parquet, Arrow/Feather, SQLite, Excel & CSV/TSV viewer with schema sidebar, CodeMirror SQL editor, charts, and `@dripview` AI assistant | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripview) · [GitHub](https://github.com/jonasfoe/dripview) |
+| **DripView** (`dripgrep.dripview`) | DuckDB, Parquet, Arrow/Feather, SQLite, Excel & CSV/TSV viewer with schema sidebar, CodeMirror SQL editor, charts, and `/dripview` Agent Skill | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripview) · [GitHub](https://github.com/jonasfoe/dripview) |
 | **DripDB** (`dripgrep.dripdb`) | Optional MySQL & PostgreSQL connection provider (`SecretStorage`) adding live database search in DripGrep and cross-source SQL joins in DripView | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripdb) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode-db) |
 
 > **Looking for the standalone CLI?** Install the Rust CLI / Python wrapper directly with `uvx dripgrep` or `cargo install dripgrep` ([jonasfoe/dripgrep](https://github.com/jonasfoe/dripgrep)).
