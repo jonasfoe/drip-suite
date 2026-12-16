@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-16
+
 ### Changed
 - **Updated Marketplace copy for `/dripview` Agent Skill:** Replaced legacy `@dripview` chat participant references with `/dripview` across the extension pack description and README.
 
