@@ -5,7 +5,7 @@
     All-in-one extension pack for exploring Parquet, Arrow/Feather, DuckDB, SQLite, Excel, CSV/TSV, JSONL/JSON, <code>.gz</code> streams, and live MySQL/PostgreSQL databases in VS Code.
   </p>
   <p>
-    <strong>Lightweight by design:</strong> every extension is lazy-activated, needs no Python or external runtimes, sends no telemetry, and leaves your built-in search and text editors untouched.
+    <strong>Lightweight by design:</strong> zero startup overhead, needs no Python or external runtimes, sends no telemetry, and leaves your built-in search and text editors untouched.
   </p>
   <p>
     <a href="#whats-included"><img src="https://img.shields.io/badge/Parquet-50ABF1?style=flat-square" alt="Apache Parquet" /></a>
