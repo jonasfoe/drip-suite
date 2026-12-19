@@ -18,6 +18,7 @@
     <a href="#whats-included"><img src="https://img.shields.io/badge/.gz_Streams-64748B?style=flat-square" alt="Gzip Streams" /></a>
     <a href="#whats-included"><img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square" alt="MySQL" /></a>
     <a href="#whats-included"><img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square" alt="PostgreSQL" /></a>
+    <a href="#whats-included"><img src="https://img.shields.io/badge/MCP_Server_(Read--Only)-10B981?style=flat-square" alt="Built-in Read-Only MCP Server" /></a>
   </p>
   <p>
     <a href="#ai-native-development"><img src="https://img.shields.io/badge/development-AI--native-06B6D4?style=flat-square" alt="AI-Native Development" /></a>
@@ -50,11 +51,13 @@ Installing **Drip Suite** installs all three extensions together in one click:
 
 | Extension | Role | Links |
 | --- | --- | --- |
-| **DripGrep** (`dripgrep.dripgrep`) | `Ctrl+Shift+F`-style Data Search sidebar (`Ctrl+Shift+Alt+F`) for schemas, regex, and typed `Col : Value` lookups, powered by the bundled native `dripgrep` binary | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripgrep) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode) |
+| **DripGrep** (`dripgrep.dripgrep`) | `Ctrl+Shift+F`-style Data Search sidebar (`Ctrl+Shift+Alt+F`) for schemas, regex, and typed `Col : Value` lookups, plus a built-in read-only MCP server (`catalog`, `search`, `where`) powered by the bundled native `dripgrep` binary | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripgrep) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode) |
 | **DripView** (`dripgrep.dripview`) | DuckDB, Parquet, Arrow/Feather, SQLite, Excel & CSV/TSV viewer with schema sidebar, CodeMirror SQL editor, charts, and `/dripview` Agent Skill | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripview) · [GitHub](https://github.com/jonasfoe/dripview) |
 | **DripDB** (`dripgrep.dripdb`) | Optional MySQL & PostgreSQL connection provider (`SecretStorage`) adding live database search in DripGrep and cross-source SQL joins in DripView | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripdb) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode-db) |
 
 > **Looking for the standalone CLI?** Install the Rust CLI / Python wrapper directly with `uvx dripgrep` or `cargo install dripgrep` ([jonasfoe/dripgrep](https://github.com/jonasfoe/dripgrep)).
+>
+> **Need live database MCP tools?** Install optional **[DripDB MCP](https://github.com/jonasfoe/dripdb-mcp)** (`dripgrep.dripdb-mcp`), kept outside this pack for opt-in MySQL, MariaDB & PostgreSQL exposure.
 
 ## Standalone & Modular
 
