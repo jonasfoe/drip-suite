@@ -7,8 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-20
+
 ### Changed
-- **Marketplace listing & MCP discoverability:** Updated the extension pack description, categories (`AI`), keywords, badge bar, and README to surface DripGrep's built-in read-only MCP server (and linked optional DripDB MCP).
+- **Marketplace listing & MCP discoverability:** Refreshed the hero screenshot with Track sparklines and updated the extension pack description, categories (`AI`), keywords, badge bar, and README to surface DripGrep's built-in read-only MCP server (and linked optional DripDB MCP).
 
 ## [0.1.4] - 2026-12-16
 
