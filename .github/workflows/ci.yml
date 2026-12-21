@@ -31,7 +31,12 @@ jobs:
           assert pkg["publisher"] == "dripgrep", f"Unexpected publisher: {pkg['publisher']}"
           assert pkg["name"] == "drip-suite", f"Unexpected name: {pkg['name']}"
           assert re.fullmatch(r"\d+\.\d+\.\d+", pkg["version"]), f"Non-3-part SemVer: {pkg['version']}"
-          expected = ["dripgrep.dripgrep", "dripgrep.dripview", "dripgrep.dripdb"]
+          expected = [
+              "dripgrep.dripgrep",
+              "dripgrep.dripview",
+              "dripgrep.dripdb",
+              "dripgrep.dripdb-mcp",
+          ]
           assert pkg.get("extensionPack") == expected, f"Unexpected extensionPack: {pkg.get('extensionPack')}"
           assert os.path.isfile(pkg["icon"]), f"Missing icon file: {pkg['icon']}"
           print("package.json OK:", pkg["publisher"] + "." + pkg["name"], pkg["version"])

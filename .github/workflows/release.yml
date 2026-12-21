@@ -73,6 +73,7 @@ jobs:
               "dripgrep.dripgrep",
               "dripgrep.dripview",
               "dripgrep.dripdb",
+              "dripgrep.dripdb-mcp",
           ]
           assert os.path.isfile(pkg["icon"])
           PY
