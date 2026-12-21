@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **DripDB MCP (`dripgrep.dripdb-mcp`):** Bundled the opt-in MySQL, MariaDB & PostgreSQL MCP server in the extension pack (zero connections exposed until explicitly opted in).
+
 ## [0.1.5] - 2026-12-20
 
 ### Changed

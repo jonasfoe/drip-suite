@@ -47,17 +47,16 @@
 
 ## What's Included
 
-Installing **Drip Suite** installs all three extensions together in one click:
+Installing **Drip Suite** installs all four extensions together in one click:
 
 | Extension | Role | Links |
 | --- | --- | --- |
 | **DripGrep** (`dripgrep.dripgrep`) | `Ctrl+Shift+F`-style Data Search sidebar (`Ctrl+Shift+Alt+F`) for schemas, regex, and typed `Col : Value` lookups, plus a built-in read-only MCP server (`catalog`, `search`, `where`) powered by the bundled native `dripgrep` binary | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripgrep) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripgrep) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode) |
 | **DripView** (`dripgrep.dripview`) | DuckDB, Parquet, Arrow/Feather, SQLite, Excel & CSV/TSV viewer with schema sidebar, CodeMirror SQL editor, charts, and `/dripview` Agent Skill | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripview) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripview) · [GitHub](https://github.com/jonasfoe/dripview) |
 | **DripDB** (`dripgrep.dripdb`) | Optional MySQL & PostgreSQL connection provider (`SecretStorage`) adding live database search in DripGrep and cross-source SQL joins in DripView | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripdb) · [GitHub](https://github.com/jonasfoe/dripgrep-vscode-db) |
+| **DripDB MCP** (`dripgrep.dripdb-mcp`) | Opt-in MySQL, MariaDB & PostgreSQL MCP server reusing DripDB connections with per-tool approval/review gates (zero connections exposed by default) | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=dripgrep.dripdb-mcp) · [Open VSX](https://open-vsx.org/extension/dripgrep/dripdb-mcp) · [GitHub](https://github.com/jonasfoe/dripdb-mcp) |
 
 > **Looking for the standalone CLI?** Install the Rust CLI / Python wrapper directly with `uvx dripgrep` or `cargo install dripgrep` ([jonasfoe/dripgrep](https://github.com/jonasfoe/dripgrep)).
->
-> **Need live database MCP tools?** Install optional **[DripDB MCP](https://github.com/jonasfoe/dripdb-mcp)** (`dripgrep.dripdb-mcp`), kept outside this pack for opt-in MySQL, MariaDB & PostgreSQL exposure.
 
 ## Standalone & Modular
 

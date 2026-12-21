@@ -1,7 +1,7 @@
 {
   "name": "drip-suite",
   "displayName": "Drip Suite — Data Search, Viewer & Live DBs",
-  "description": "All-in-one extension pack installing DripGrep (Data Search + built-in read-only MCP server), DripView (DuckDB/Parquet/Arrow/SQLite/Excel viewer + /dripview AI), and DripDB (MySQL & PostgreSQL)",
+  "description": "All-in-one extension pack installing DripGrep (Data Search + built-in read-only MCP server), DripView (DuckDB/Parquet/Arrow/SQLite/Excel viewer + /dripview AI), DripDB (MySQL & PostgreSQL), and DripDB MCP (opt-in live database MCP server)",
   "version": "0.1.5",
   "publisher": "dripgrep",
   "license": "MIT",
@@ -30,6 +30,7 @@
     "dripgrep",
     "dripview",
     "dripdb",
+    "dripdb-mcp",
     "extension pack",
     "parquet",
     "arrow",
@@ -48,6 +49,7 @@
   "extensionPack": [
     "dripgrep.dripgrep",
     "dripgrep.dripview",
-    "dripgrep.dripdb"
+    "dripgrep.dripdb",
+    "dripgrep.dripdb-mcp"
   ]
 }
