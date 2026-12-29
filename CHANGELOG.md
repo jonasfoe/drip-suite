@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-29
+
 ### Fixed
 - Bumped minimum VS Code engine requirement from `^1.100.0` to `^1.101.0` to match the bundled `dripgrep.dripgrep` and `dripgrep.dripdb-mcp` extensions.
 
