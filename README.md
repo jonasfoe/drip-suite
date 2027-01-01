@@ -21,6 +21,9 @@
     <a href="#whats-included"><img src="https://img.shields.io/badge/MCP_Server_(Read--Only)-10B981?style=flat-square" alt="Built-in Read-Only MCP Server" /></a>
   </p>
   <p>
+    <a href="https://github.com/jonasfoe/drip-suite/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/jonasfoe/drip-suite/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=dripgrep.drip-suite"><img src="https://img.shields.io/github/v/release/jonasfoe/drip-suite?style=flat-square&label=VS%20Code%20Marketplace&color=007ACC" alt="VS Code Marketplace" /></a>
+    <a href="https://open-vsx.org/extension/dripgrep/drip-suite"><img src="https://img.shields.io/open-vsx/v/dripgrep/drip-suite?style=flat-square&label=Open%20VSX" alt="Open VSX" /></a>
     <a href="#ai-native-development"><img src="https://img.shields.io/badge/development-AI--native-06B6D4?style=flat-square" alt="AI-Native Development" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="MIT License" /></a>
   </p>
