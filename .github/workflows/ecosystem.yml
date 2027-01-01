@@ -1,0 +1,86 @@
+name: Ecosystem Integration
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or tag ref to check out across sibling repos"
+        required: false
+        type: string
+        default: "main"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout drip-suite
+        uses: actions/checkout@v7
+        with:
+          path: drip-suite
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Checkout dripgrep
+        uses: actions/checkout@v7
+        with:
+          repository: jonasfoe/dripgrep
+          path: dripgrep
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Checkout dripgrep-vscode
+        uses: actions/checkout@v7
+        with:
+          repository: jonasfoe/dripgrep-vscode
+          path: dripgrep-vscode
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Checkout dripview
+        uses: actions/checkout@v7
+        with:
+          repository: jonasfoe/dripview
+          path: dripview
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Checkout dripgrep-vscode-db
+        uses: actions/checkout@v7
+        with:
+          repository: jonasfoe/dripgrep-vscode-db
+          path: dripgrep-vscode-db
+          ref: ${{ inputs.ref || 'main' }}
+
+      - name: Checkout dripdb-mcp
+        uses: actions/checkout@v7
+        with:
+          repository: jonasfoe/dripdb-mcp
+          path: dripdb-mcp
+          ref: ${{ inputs.ref || 'main' }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build dripgrep (no-default-features for fast smoke)
+        working-directory: dripgrep
+        run: cargo build --no-default-features
+
+      - name: Build dripgrep-vscode
+        working-directory: dripgrep-vscode
+        run: npm ci && npm run build
+
+      - name: Install dripview dependencies
+        working-directory: dripview
+        run: npm ci
+
+      - name: Run ecosystem drift, manifest, and 3-repo pipeline verification
+        env:
+          DATATOOLS_ROOT: ${{ github.workspace }}
+          DRIPGREP_BIN: ${{ github.workspace }}/dripgrep/target/debug/dripgrep
+        run: node drip-suite/scripts/verify-ecosystem.mjs
