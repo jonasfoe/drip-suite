@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WORKSPACE_ROOT =
   process.env.DATATOOLS_ROOT || path.resolve(__dirname, "..", "..");
-const require = createRequire(import.meta.url);
 
 function readJson(relPath) {
   return JSON.parse(fs.readFileSync(path.join(WORKSPACE_ROOT, relPath), "utf8"));
@@ -89,7 +88,35 @@ if (!dripgrepBin) {
   );
 }
 
-const corePath = path.join(WORKSPACE_ROOT, "dripgrep-vscode", "dist", "core.cjs");
+const vscodeRequire = createRequire(
+  path.join(WORKSPACE_ROOT, "dripgrep-vscode", "package.json")
+);
+const esbuild = vscodeRequire("esbuild");
+const vscodeCoreEntry = [
+  'export { computeFormatFilters } from "./src/shared/formats";',
+  'export { discoverViewers, resolveViewer } from "./src/viewerProtocol";',
+  'export { generateFileSql, generateMatchSql } from "./src/sqlGenerator";',
+  'export { getFormatCapabilities } from "./src/capabilities";',
+].join("\n");
+const coreBundle = await esbuild.build({
+  stdin: {
+    contents: vscodeCoreEntry,
+    resolveDir: path.join(WORKSPACE_ROOT, "dripgrep-vscode"),
+    sourcefile: "verify-ecosystem-core-entry.ts",
+    loader: "ts",
+  },
+  bundle: true,
+  write: false,
+  platform: "node",
+  format: "cjs",
+  target: "node20",
+});
+const coreModule = { exports: {} };
+new Function("require", "module", "exports", coreBundle.outputFiles[0].text)(
+  vscodeRequire,
+  coreModule,
+  coreModule.exports
+);
 const {
   computeFormatFilters,
   discoverViewers,
@@ -97,7 +124,7 @@ const {
   generateMatchSql,
   getFormatCapabilities,
   resolveViewer,
-} = require(corePath);
+} = coreModule.exports;
 
 const dripviewRequire = createRequire(
   path.join(WORKSPACE_ROOT, "dripview", "package.json")
